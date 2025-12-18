@@ -79,6 +79,11 @@ code {
     }
 }
 
+/* Custom radial gradient for depth effect */
+.bg-radial-gradient {
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(6, 15, 30, 0.6) 100%);
+}
+
 @layer base {
     [data-debug-wrapper="true"] {
         display: contents !important;
