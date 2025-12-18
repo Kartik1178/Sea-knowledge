@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Waves, Anchor, Shell } from 'lucide-react';
+import { Send, Sparkles, Fish } from 'lucide-react';
 import ChatMessage from '../components/ChatMessage';
-import QuickPrompts from '../components/QuickPrompts';
+import MarineBackground from '../components/MarineBackground';
 import { getMarineResponse, welcomeMessage, quickPrompts } from '../mock/marineData';
 import { Button } from '../components/ui/button';
 import { Textarea } from '../components/ui/textarea';
@@ -48,7 +48,7 @@ const ChatbotPage = () => {
       };
       setMessages(prev => [...prev, botMessage]);
       setIsTyping(false);
-    }, 1000);
+    }, 1200);
   };
 
   const handleKeyPress = (e) => {
@@ -63,45 +63,33 @@ const ChatbotPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 relative overflow-hidden">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 animate-float">
-          <Waves className="w-16 h-16 text-blue-400/20" />
-        </div>
-        <div className="absolute top-40 right-20 animate-float-delayed">
-          <Shell className="w-12 h-12 text-cyan-400/20" />
-        </div>
-        <div className="absolute bottom-40 left-1/4 animate-float">
-          <Anchor className="w-14 h-14 text-blue-300/20" />
-        </div>
-        <div className="absolute bottom-20 right-1/3 animate-float-delayed">
-          <Waves className="w-20 h-20 text-indigo-400/20" />
-        </div>
-      </div>
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Animated Marine Background */}
+      <MarineBackground />
 
-      {/* Gradient overlays for depth effect */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-900/30 to-blue-950/50 pointer-events-none"></div>
-
-      {/* Main content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 py-8 h-screen flex flex-col">
+      {/* Main Content - ChatGPT/Perplexity Style */}
+      <div className="relative z-10 min-h-screen flex flex-col">
         {/* Header */}
-        <div className="text-center mb-6">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <div className="p-3 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl shadow-xl">
-              <Waves className="w-8 h-8 text-white" />
+        <header className="py-4 px-4 backdrop-blur-md bg-blue-950/30 border-b border-cyan-500/20">
+          <div className="max-w-4xl mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="relative">
+                <div className="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                  <Fish className="w-6 h-6 text-white" />
+                </div>
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-blue-950"></div>
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-white">Marine Assistant</h1>
+                <p className="text-xs text-cyan-300">Powered by Ocean AI</p>
+              </div>
             </div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-cyan-300 via-blue-300 to-indigo-300 bg-clip-text text-transparent">
-              Marine Aquatic Assistant
-            </h1>
           </div>
-          <p className="text-blue-200 text-sm">Explore the wonders of ocean life</p>
-        </div>
+        </header>
 
-        {/* Chat container */}
-        <div className="flex-1 bg-white/5 backdrop-blur-md rounded-3xl shadow-2xl border border-white/10 flex flex-col overflow-hidden">
-          {/* Messages area */}
-          <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4">
+        {/* Chat Container - Centered like ChatGPT */}
+        <div className="flex-1 overflow-y-auto">
+          <div className="max-w-4xl mx-auto px-4 py-8">
             {messages.map((message) => (
               <ChatMessage
                 key={message.id}
@@ -111,31 +99,48 @@ const ChatbotPage = () => {
             ))}
             
             {isTyping && (
-              <div className="flex gap-3 mb-4">
-                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center">
-                  <Waves className="w-5 h-5 text-white animate-pulse" />
+              <div className="flex gap-4 mb-6 animate-in slide-in-from-bottom-4 duration-500">
+                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400/90 to-blue-500/90 backdrop-blur-sm flex items-center justify-center shadow-lg border border-cyan-300/30">
+                  <Fish className="w-5 h-5 text-white animate-pulse" />
                 </div>
-                <div className="bg-white/95 backdrop-blur-sm rounded-2xl rounded-tl-sm px-4 py-3 shadow-lg border border-blue-100">
-                  <div className="flex gap-1">
-                    <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce"></div>
+                <div className="max-w-[75%] rounded-2xl rounded-tl-sm px-5 py-4 bg-white/95 backdrop-blur-sm shadow-xl border border-cyan-100/50">
+                  <div className="flex gap-1.5">
+                    <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"></div>
                     <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                    <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                    <div className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                   </div>
                 </div>
               </div>
             )}
+
+            {/* Quick prompts - show only at start */}
+            {messages.length === 1 && (
+              <div className="mb-8 animate-in fade-in duration-700">
+                <div className="flex items-center gap-2 mb-4">
+                  <Sparkles className="w-4 h-4 text-cyan-300" />
+                  <span className="text-sm font-medium text-cyan-200">Explore these topics</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {quickPrompts.map((prompt, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handlePromptClick(prompt)}
+                      className="group text-left px-5 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-2xl text-sm text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl border border-white/10 hover:border-cyan-400/50"
+                    >
+                      <span className="group-hover:text-cyan-200 transition-colors">{prompt}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            
             <div ref={messagesEndRef} />
           </div>
+        </div>
 
-          {/* Quick prompts - show only at start */}
-          {messages.length === 1 && (
-            <div className="px-6">
-              <QuickPrompts prompts={quickPrompts} onPromptClick={handlePromptClick} />
-            </div>
-          )}
-
-          {/* Input area */}
-          <div className="px-6 py-4 border-t border-white/10 bg-white/5">
+        {/* Input area - Fixed at bottom like ChatGPT */}
+        <div className="sticky bottom-0 backdrop-blur-xl bg-blue-950/40 border-t border-cyan-500/20">
+          <div className="max-w-4xl mx-auto px-4 py-4">
             <div className="flex gap-3 items-end">
               <div className="flex-1 relative">
                 <Textarea
@@ -144,24 +149,22 @@ const ChatbotPage = () => {
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Ask about marine life, ocean creatures, or aquatic ecosystems..."
-                  className="resize-none bg-white/90 backdrop-blur-sm border-blue-200 focus:border-blue-400 focus:ring-blue-400 rounded-2xl min-h-[60px] max-h-[120px] text-gray-800 placeholder:text-gray-500"
+                  className="resize-none bg-white/95 backdrop-blur-sm border-cyan-200/50 focus:border-cyan-400 focus:ring-cyan-400/50 rounded-2xl min-h-[56px] max-h-[120px] text-gray-800 placeholder:text-gray-500 shadow-lg pr-12"
                   rows={1}
                 />
               </div>
               <Button
                 onClick={() => handleSendMessage()}
                 disabled={!inputValue.trim()}
-                className="h-[60px] px-6 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-[56px] w-[56px] p-0 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105"
               >
                 <Send className="w-5 h-5" />
               </Button>
             </div>
+            <p className="text-center text-cyan-300/60 text-xs mt-3">
+              Mock data mode • Real AI integration ready
+            </p>
           </div>
-        </div>
-
-        {/* Footer */}
-        <div className="text-center mt-4">
-          <p className="text-blue-300/60 text-xs">Mock data mode - Real AI integration coming soon</p>
         </div>
       </div>
     </div>
