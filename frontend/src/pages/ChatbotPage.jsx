@@ -139,8 +139,8 @@ const ChatbotPage = () => {
         </div>
 
         {/* Input area - Fixed at bottom like ChatGPT */}
-        <div className="sticky bottom-0 backdrop-blur-xl bg-blue-950/40 border-t border-cyan-500/20">
-          <div className="max-w-4xl mx-auto px-4 py-4">
+        <div className="sticky bottom-0 backdrop-blur-2xl bg-[#0a1628]/70 border-t border-cyan-400/10">
+          <div className="max-w-4xl mx-auto px-4 py-5">
             <div className="flex gap-3 items-end">
               <div className="flex-1 relative">
                 <Textarea
@@ -149,19 +149,19 @@ const ChatbotPage = () => {
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Ask about marine life, ocean creatures, or aquatic ecosystems..."
-                  className="resize-none bg-white/95 backdrop-blur-sm border-cyan-200/50 focus:border-cyan-400 focus:ring-cyan-400/50 rounded-2xl min-h-[56px] max-h-[120px] text-gray-800 placeholder:text-gray-500 shadow-lg pr-12"
+                  className="resize-none bg-white/98 backdrop-blur-sm border-gray-200/50 focus:border-cyan-400 focus:ring-cyan-400/30 rounded-2xl min-h-[58px] max-h-[120px] text-gray-800 placeholder:text-gray-500 shadow-xl shadow-black/10 pr-12 font-normal"
                   rows={1}
                 />
               </div>
               <Button
                 onClick={() => handleSendMessage()}
                 disabled={!inputValue.trim()}
-                className="h-[56px] w-[56px] p-0 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105"
+                className="h-[58px] w-[58px] p-0 bg-gradient-to-br from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white rounded-2xl shadow-xl shadow-cyan-500/20 hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105"
               >
                 <Send className="w-5 h-5" />
               </Button>
             </div>
-            <p className="text-center text-cyan-300/60 text-xs mt-3">
+            <p className="text-center text-cyan-300/60 text-xs mt-3 font-medium">
               Mock data mode • Real AI integration ready
             </p>
           </div>
