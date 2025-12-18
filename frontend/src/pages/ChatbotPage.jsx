@@ -70,18 +70,18 @@ const ChatbotPage = () => {
       {/* Main Content - ChatGPT/Perplexity Style */}
       <div className="relative z-10 min-h-screen flex flex-col">
         {/* Header */}
-        <header className="py-4 px-4 backdrop-blur-md bg-blue-950/30 border-b border-cyan-500/20">
+        <header className="py-5 px-4 backdrop-blur-xl bg-[#0a1628]/60 border-b border-cyan-400/10">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-11 h-11 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center shadow-xl shadow-cyan-500/20">
                   <Fish className="w-6 h-6 text-white" />
                 </div>
-                <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-blue-950"></div>
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-[#0a1628] animate-pulse"></div>
               </div>
               <div>
-                <h1 className="text-xl font-bold text-white">Marine Assistant</h1>
-                <p className="text-xs text-cyan-300">Powered by Ocean AI</p>
+                <h1 className="text-xl font-semibold text-white tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Marine Assistant</h1>
+                <p className="text-xs text-cyan-300/80 font-medium">Powered by Ocean AI</p>
               </div>
             </div>
           </div>
