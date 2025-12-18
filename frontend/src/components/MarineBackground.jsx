@@ -4,8 +4,11 @@ import { Fish, Shell } from 'lucide-react';
 const MarineBackground = () => {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none">
-      {/* Deep ocean gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-blue-950 via-blue-900 to-indigo-950"></div>
+      {/* Deep ocean gradient background - more cinematic */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0d2847] to-[#0f1b35]"></div>
+      
+      {/* Radial gradient overlay for depth */}
+      <div className="absolute inset-0 bg-radial-gradient opacity-40"></div>
       
       {/* Light rays from above */}
       <div className="absolute top-0 left-0 w-full h-full">
